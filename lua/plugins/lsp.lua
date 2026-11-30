@@ -180,11 +180,25 @@ return {
         css = { "prettierd", "prettier", stop_after_first = true },
         html = { "prettierd", "prettier", stop_after_first = true },
         json = { "prettierd", "prettier", stop_after_first = true },
-        yaml = { "prettierd", "prettier", stop_after_first = true },
+        -- Use yamlfmt in repos that have a yamlfmt config (e.g. clusterops), prettier otherwise
+        yaml = function(bufnr)
+          if vim.fs.root(bufnr, { "yamlfmt.yaml", ".yamlfmt", ".yamlfmt.yaml", "yamlfmt.yml" }) then
+            return { "yamlfmt" }
+          end
+          return { "prettierd", "prettier", stop_after_first = true }
+        end,
         markdown = { "prettierd", "prettier", stop_after_first = true },
         ruby = { "syntax_tree" },
         rust = { "rustfmt" },
         terraform = { "terraform_fmt" },
+      },
+      formatters = {
+        yamlfmt = {
+          -- Run from the config's directory so yamlfmt picks up the repo's yamlfmt.yaml
+          cwd = function(_, ctx)
+            return vim.fs.root(ctx.dirname, { "yamlfmt.yaml", ".yamlfmt", ".yamlfmt.yaml", "yamlfmt.yml" })
+          end,
+        },
       },
       format_on_save = {
         timeout_ms = 3000,

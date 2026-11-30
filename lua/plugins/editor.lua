@@ -231,6 +231,24 @@ return {
     end,
   },
 
+  -- Diffview
+  {
+    "sindrets/diffview.nvim",
+    cmd = { "DiffviewOpen", "DiffviewFileHistory", "DiffviewClose" },
+    config = function()
+      require("diffview").setup({
+        merge_tool = {
+          layout = "diff3_mixed",
+        },
+      })
+    end,
+    keys = {
+      { "<leader>dv", "<cmd>DiffviewOpen<cr>", desc = "Diffview open" },
+      { "<leader>dh", "<cmd>DiffviewFileHistory %<cr>", desc = "File history" },
+      { "<leader>dc", "<cmd>DiffviewClose<cr>", desc = "Diffview close" },
+    },
+  },
+
   -- Floating terminal
   {
     "voldikss/vim-floaterm",
